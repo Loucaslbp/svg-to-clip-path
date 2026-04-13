@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SVG ⇄ clip-path</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>SVG ⇄ clip-path</h1>
+        <p>
+          Outil simple pour trouver la meilleure conversion possible entre un SVG
+          et un <code>clip-path</code> CSS.
+        </p>
+      </header>
+
+      <section class="mode-switch" aria-label="Choix du mode">
+        <button type="button" class="mode-button is-active" data-mode="svg-to-css">
+          SVG vers clip-path
+        </button>
+        <button type="button" class="mode-button" data-mode="css-to-svg">
+          clip-path vers SVG
+        </button>
+      </section>
+
+      <section class="card info-card">
+        <h2>Choix automatique</h2>
+        <ul>
+          <li><code>inset()</code> pour un rectangle simple</li>
+          <li><code>circle()</code> pour un cercle</li>
+          <li><code>ellipse()</code> pour une ellipse</li>
+          <li><code>polygon()</code> pour une forme simple composée de segments droits</li>
+          <li><code>url(#clip)</code> pour un SVG complexe ou avec plusieurs paths</li>
+        </ul>
+        <p class="info-note">
+          <code>path()</code> reste utile pour un path unique complexe, mais il
+          utilise des longueurs en pixels. <code>shape()</code> est plus souple
+          sur le papier, mais son support navigateur est encore plus limité.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <section class="card panel" data-panel="svg-to-css">
+          <div class="panel-head">
+            <h2>Entrée SVG</h2>
+            <button id="load-svg-example" type="button" class="secondary-button">
+              Exemple
+            </button>
+          </div>
+
+          <label class="field">
+            <span>Nom de classe</span>
+            <input id="class-name" type="text" value="shape" />
+          </label>
+
+          <label class="field">
+            <span>SVG</span>
+            <textarea id="svg-input" spellcheck="false"></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="convert-svg-button" type="button" class="primary-button">
+              Convertir en clip-path
+            </button>
+            <button id="copy-css-button" type="button" class="secondary-button">
+              Copier le résultat
+            </button>
+          </div>
+        </section>
+
+        <section class="card panel is-hidden" data-panel="css-to-svg">
+          <div class="panel-head">
+            <h2>Entrée clip-path</h2>
+            <button id="load-css-example" type="button" class="secondary-button">
+              Exemple
+            </button>
+          </div>
+
+          <label class="field grid-2">
+            <span>Largeur du viewBox</span>
+            <input id="viewbox-width" type="number" min="1" value="100" />
+          </label>
+
+          <label class="field grid-2">
+            <span>Hauteur du viewBox</span>
+            <input id="viewbox-height" type="number" min="1" value="100" />
+          </label>
+
+          <label class="field">
+            <span>clip-path CSS ou fonction seule</span>
+            <textarea id="css-input" spellcheck="false"></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="convert-css-button" type="button" class="primary-button">
+              Convertir en SVG
+            </button>
+            <button id="copy-svg-button" type="button" class="secondary-button">
+              Copier le SVG
+            </button>
+          </div>
+        </section>
+
+        <section class="card output">
+          <div id="status" class="status">En attente.</div>
+
+          <div class="result-grid">
+            <section class="result-card">
+              <h2>Recommandation</h2>
+              <div id="recommendation" class="recommendation">Aucune analyse.</div>
+              <pre id="primary-output" class="code-block"></pre>
+            </section>
+
+            <section class="result-card">
+              <h2>Aperçu</h2>
+              <div class="preview">
+                <div class="preview-box">
+                  <div id="html-preview" class="shape-preview"></div>
+                  <div id="svg-preview" class="svg-preview"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="result-card">
+            <h2>Alternatives</h2>
+            <div id="alternatives" class="alternatives">Aucune alternative.</div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
